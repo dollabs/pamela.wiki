@@ -55,11 +55,11 @@ Entry point now: :network, Proposed entry point: :meta
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Edge UID's for this task (points to an HPT) <br/>
      This slot is used to point to the next task in a sequence.
-   * ~~:plantid~~ = keyword | The plant instance identifier
-   * **_:plant-id_** = keyword | The plant instance identifier
-   * **:plant-part** = str | The plant instance part
-   * ~~:interface~~ = str | The plant instance interface (e.g. RMQ)
-   * **_:plant-interface_** = keyword | The plant instance interface (e.g. RMQ)
+   * ~~:plantid~~ *(opt.)* = keyword | The plant instance identifier
+   * **_:plant-id_** *(opt.)* = keyword | The plant instance identifier
+   * **:plant-part** *(opt.)* = str | The plant instance part
+   * ~~:interface~~ *(opt.)* = str | The plant instance interface (e.g. RMQ)
+   * **_:plant-interface_** *(opt.)* = keyword | The plant instance interface (e.g. RMQ)
    * **:name** = str | The task (e.g. method) name (use **:display-name** if provided)
    * **:args** = [str] | actual arguments for this task
    * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
@@ -130,4 +130,31 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:between** *(opt.)* = between | Annotation of between from PAMELA source, where
    * **:between-ends** *(opt.)* = between | Annotation of between-ends from PAMELA source
    * **:between-starts** *(opt.)* = between | Annotation of between-starts from PAMELA source
-
+* **:act-1234** = map | = :activity object
+   * **~_:tpn-type_~** = keyword | object type :activity
+   * **_:type_** = keyword | object type :activity
+   * **:uid** = keyword | object uid :act-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this activity
+   * **:end-node** = keyword | UID of the end node
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:sequence-label** *(opt.)* = keyword | Label for between (on a sequence)
+   * **:sequence-end** *(opt.)* = keyword | UID for the end node (in a sequence)
+   * ~~:command~~ *(opt.)* = str | The activity (e.g. method) name (deprecated)
+   * **:name** *(opt.)* = str | The activity (e.g. method) name (use **:display-name** if provided)
+   * **_:display-name_** *(opt.)*= str | The activity name
+   * **:cost** *(opt.)* = number | The activity cost
+   * **:reward** *(opt.)* = number | The activity reward
+   * **:controllable** *(opt.)* = boolean | true if the activity is controllable
+   * **:non-primitive** *(opt.)* = boolean | true if the activity is non-primitive (default to primitive)
+   * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **_:htn-plan_** *(opt.)* = keyword | Plan UID of the corresponding HTN :htn-1234
+   * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
+   * ~~:plantid~~ *(opt.)* = keyword | The plant instance identifier
+   * **_:plant-id_** *(opt.)* = keyword | The plant instance identifier
+   * **:plant-part** *(opt.)* = str | The plant instance part
+   * ~~:interface~~ *(opt.)* = str | The plant instance interface (e.g. RMQ)
+   * **_:plant-interface_** *(opt.)* = keyword | The plant instance interface (e.g. RMQ)
+   * **:args** = [str] | actual arguments for this activity
+   * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
+   * **_:args-mapping_** = [[str str]...] | vector of formal parameters to actual arguments
