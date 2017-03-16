@@ -18,8 +18,7 @@ Longer term redesign
 
 ## HTN Schema
 
-Entry point now: :network
-Proposed entry point: :meta 
+Entry point now: :network, Proposed entry point: :meta 
 
 * ~~:network~~ = keyword | This points the top level :htn-network (e.g. :net-1234)
 * **_:meta_** = map | metadata object for this plan
@@ -86,4 +85,49 @@ Proposed entry point: :meta
    * **_:parent-id_** *(opt.)*= keyword | UID of the parent HENPT
 
 ## TPN Schema
+
+Entry point now: :network-id, Proposed entry point: :meta 
+
+* ~~:network-id~~ = keyword | This points the top level :network (e.g. :net-1234)
+* **_:meta_** = map | metadata object for this plan
+   * **_:type_** = keyword | object type :meta 
+   * **_:uid_** = keyword | The globally unique plan id (could be :tpn-1234 or :plan-name)
+   * **_:name_** = str | The plan name
+   * **_:network-id_** = keyword | This points the top level :network (e.g. :net-1234)
+* **:net-1234** = map | :network object
+   * **~_:tpn-type_~** = keyword | object type :network 
+   * **_:type_** = keyword | object type :net-1234
+   * **:uid** = keyword | object uid :net-1234
+   * **:begin-node** = keyword | UID of the begin node
+   * **:end-node** *(opt.)* = keyword | UID of the end node
+* **:tc-1234** = map | temporal-constraint object
+   * **~_:tpn-type_~** = keyword | object type :temporal-constraint
+   * **_:type_** = keyword | object type :temporal-constraint
+   * **:uid** = keyword | object uid :tc-1234
+   * **:bounds** =  bound *or* lvar | constraint bounds, where
+      * bounds = [number number-or-:infinity]
+      * lvar = {:type :lvar, :name str, :default *(opt.)* bounds}
+   * **:end-node** = keyword | UID of the end node
+   * **:between** *(opt.)* = between | Annotation of between from PAMELA source, where
+      * between = [keyword keyword] | from label -> to label
+   * **:between-ends** *(opt.)* = between | Annotation of between-ends from PAMELA source
+   * **:between-starts** *(opt.)* = between | Annotation of between-starts from PAMELA source
+* **:costle-1234** = map | = cost<=-constraint object
+   * **~_:tpn-type_~** = keyword | object type :cost<=-constraint
+   * **_:type_** = keyword | object type :cost<=-constraint
+   * **:uid** = keyword | object uid :costle-1234
+   * **:value** =  number | cost constraint
+   * **:end-node** = keyword | UID of the end node
+   * **:between** *(opt.)* = between | Annotation of between from PAMELA source, where
+   * **:between-ends** *(opt.)* = between | Annotation of between-ends from PAMELA source
+   * **:between-starts** *(opt.)* = between | Annotation of between-starts from PAMELA source
+* **:rewardge-1234** = map | = reward>=-constraint object
+   * **~_:tpn-type_~** = keyword | object type :reward>=-constraint
+   * **_:type_** = keyword | object type :reward>=-constraint
+   * **:uid** = keyword | object uid :rewardge-1234
+   * **:value** =  number | reward constraint
+   * **:end-node** = keyword | UID of the end node
+   * **:between** *(opt.)* = between | Annotation of between from PAMELA source, where
+   * **:between-ends** *(opt.)* = between | Annotation of between-ends from PAMELA source
+   * **:between-starts** *(opt.)* = between | Annotation of between-starts from PAMELA source
 
