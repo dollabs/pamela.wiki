@@ -26,6 +26,7 @@ Entry point now: :network, Proposed entry point: :meta
    * **_:uid_** = keyword | The globally unique plan id (could be :htn-1234 or :plan-name)
    * **_:name_** = str | The plan name
    * **_:network-id_** = keyword | This points the top level :htn-network (e.g. :net-1234)
+   * **_:tpn-plan_** *(opt.)* = keyword | Plan UID of the corresponding TPN :tpn-1234
 * **:net-1234** = map | :htn-network object
    * **:type** = keyword | object type :htn-network
    * **:uid** = keyword | object uid :net-1234
@@ -94,6 +95,7 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **_:uid_** = keyword | The globally unique plan id (could be :tpn-1234 or :plan-name)
    * **_:name_** = str | The plan name
    * **_:network-id_** = keyword | This points the top level :network (e.g. :net-1234)
+   * **_:htn-plan_** *(opt.)* = keyword | Plan UID of the corresponding HTN :htn-1234
 * **:net-1234** = map | :network object
    * **~_:tpn-type_~** = keyword | object type :network 
    * **_:type_** = keyword | object type :net-1234
@@ -148,7 +150,6 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:non-primitive** *(opt.)* = boolean | true if the activity is non-primitive (default to primitive)
    * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
    * **:number** *(opt.)* = [...] | Position in the graph
-   * **_:htn-plan_** *(opt.)* = keyword | Plan UID of the corresponding HTN :htn-1234
    * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
    * ~~:plantid~~ *(opt.)* = keyword | The plant instance identifier
    * **_:plant-id_** *(opt.)* = keyword | The plant instance identifier
@@ -158,3 +159,99 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:args** = [str] | actual arguments for this activity
    * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
    * **_:args-mapping_** = [[str str]...] | vector of formal parameters to actual arguments
+* **:na-1234** = map | = :null-activity object
+   * **~_:tpn-type_~** = keyword | object type :null-activity
+   * **_:type_** = keyword | object type :null-activity
+   * **:uid** = keyword | object uid :na-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this null-activity
+   * **:end-node** = keyword | UID of the end node
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:cost** *(opt.)* = number | The activity cost
+   * **:reward** *(opt.)* = number | The activity reward
+   * **:probability** *(opt.)* = number | Probability (for a choice)
+   * **:guard** *(opt.)* = guard | Guard condition (for a choice)
+   * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
+   * **:number** *(opt.)* = [...] | Position in the graph
+* **:delay-1234** = map | = :delay-activity object
+   * **~_:tpn-type_~** = keyword | object type :delay-activity
+   * **_:type_** = keyword | object type :delay-activity
+   * **:uid** = keyword | object uid :delay-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this null-activity
+   * **:end-node** = keyword | UID of the end node
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:cost** *(opt.)* = number | The activity cost
+   * **:reward** *(opt.)* = number | The activity reward
+   * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **:controllable** *(opt.)* = boolean | true if the delay-activity is controllable
+   * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
+* **:node-1234** = map | = :state node object
+   * **~_:tpn-type_~** = keyword | object type :state
+   * **_:type_** = keyword | object type :state
+   * **:uid** = keyword | object uid :node-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this node
+   * **:activities** = #{keyword} | UIDs of activities associated with this node
+   * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
+   * **:end-node** *(opt.)* = keyword | UID of the end node
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:cost<=** *(opt.)* = number | The node cost constraint
+   * **:reward>=** *(opt.)* = number | The node reward constraint
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:sequence-label** *(opt.)* = keyword | Label for between (on a sequence)
+   * **:sequence-end** *(opt.)* = keyword | UID for the end node (in a sequence)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
+* **:node-1234** = map | = :c-begin node object
+   * **~_:tpn-type_~** = keyword | object type :c-begin
+   * **_:type_** = keyword | object type :c-begin
+   * **:uid** = keyword | object uid :node-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this node
+   * **:activities** = #{keyword} | UIDs of activities associated with this node
+   * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
+   * **:end-node** *(opt.)* = keyword | UID of the end node
+   * **:probability** *(opt.)* = number | Probability (for a choice)
+   * **:cost<=** *(opt.)* = number | The node cost constraint
+   * **:reward>=** *(opt.)* = number | The node reward constraint
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:sequence-label** *(opt.)* = keyword | Label for between (on a sequence)
+   * **:sequence-end** *(opt.)* = keyword | UID for the end node (in a sequence)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
+* **:node-1234** = map | = :c-end node object
+   * **~_:tpn-type_~** = keyword | object type :c-end
+   * **_:type_** = keyword | object type :c-end
+   * **:uid** = keyword | object uid :node-1234
+   * **:constraints** *(opt.)* = #{keyword} | UIDs of constraints associated with this node
+   * **:activities** = #{keyword} | UIDs of activities associated with this node
+   * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
+   * ~~:begin~~ *(opt.)* = keyword | UID of correspoding begin node
+   * **_:begin-node_** *(opt.)* = keyword | UID of correspoding begin node
+   * **:probability** *(opt.)* = number | Probability (for a choice)
+   * **:number** *(opt.)* = [...] | Position in the graph
+* **:node-1234** = map | = :p-begin node object
+   * **~_:tpn-type_~** = keyword | object type :p-begin
+   * **_:type_** = keyword | object type :p-begin
+   * **:uid** = keyword | object uid :node-1234
+   * **:constraints** = #{keyword} | UIDs of constraints associated with this node
+   * **:activities** = #{keyword} | UIDs of activities associated with this node
+   * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
+   * **:end-node** *(opt.)* = keyword | UID of the end node
+   * **:cost<=** *(opt.)* = number | The node cost constraint
+   * **:reward>=** *(opt.)* = number | The node reward constraint
+   * **:label** *(opt.)* = keyword | Label for between
+   * **:sequence-label** *(opt.)* = keyword | Label for between (on a sequence)
+   * **:sequence-end** *(opt.)* = keyword | UID for the end node (in a sequence)
+   * **:number** *(opt.)* = [...] | Position in the graph
+   * **:htn-node** *(opt.)* = keyword | UID of the corresponding HEM :hem-1234
+* **:node-1234** = map | = :p-end node object
+   * **~_:tpn-type_~** = keyword | object type :p-end
+   * **_:type_** = keyword | object type :p-end
+   * **:uid** = keyword | object uid :node-1234
+   * **:constraints** *(opt.)* = #{keyword} | UIDs of constraints associated with this node
+   * **:activities** = #{keyword} | UIDs of activities associated with this node
+   * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
+   * ~~:begin~~ *(opt.)* = keyword | UID of correspoding begin node
+   * **_:begin-node_** *(opt.)* = keyword | UID of correspoding begin node
+   * **:number** *(opt.)* = [...] | Position in the graph
