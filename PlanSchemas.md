@@ -7,13 +7,14 @@ Key:
 * Slots that will not change are in **bold**
 * Slots that will be removed are in ~~strikeout~~
 * Slots that will be added are in **_bold italic_**
-* FIXME: specify which keys are required
+* Keys are required unless tagged with *(opt.)*
 
 Longer term redesign
 
 * Use conventional graph representation of "nodes" and "edges"?
-   * Eliminate :incidence-set? *NOTE:* :edges recently changed to being a vector (from a set)
+   * Eliminate :incidence-set?
 * Convert all sets to vectors?
+   * *NOTE:* :edges recently changed to being a vector (from a set)
 
 ## HTN Schema
 
@@ -25,15 +26,17 @@ Proposed entry point: :meta
    * **_:type_** = keyword | object type :meta 
    * **_:uid_** = keyword | The globally unique plan id (could be :htn-1234 or :plan-name)
    * **_:name_** = str | The plan name
-   * **_:network_** = keyword | This points the top level :htn-network (e.g. :net-1234)
+   * **_:network-id_** = keyword | This points the top level :htn-network (e.g. :net-1234)
 * **:net-1234** = map | :htn-network object
    * **:type** = keyword | object type :htn-network
    * **:uid** = keyword | object uid :net-1234
    * ~~:label~~ = str | The network name
    * **_:display-name_** = str | The network name
    * **:rootnodes** = #{keyword} | Task UIDs that start the network (HPT or HENPT) <br/>
-A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
-Note: the top level network is really a hack to have a network path to the top HEM.
+     A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
+     Note: the top level network is really a hack to have a network path to the top HEM.
+   * ~~:parentid~~ *(opt.)* = keyword | UID of the parent HEM
+   * **_:parent-id_** *(opt.)*= keyword | UID of the parent HEM
 * **:henpt-1234** = map | :htn-expanded-nonprimitive-task object
    * **:type** = keyword | object type :htn-expanded-nonprimitive-task 
    * **:uid** = keyword | object uid :henpt-1234
@@ -41,8 +44,10 @@ Note: the top level network is really a hack to have a network path to the top H
    * **_:display-name_** = str | The task name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Edge UID's for this task (points to an HEM) <br/>
-A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
-Note: the top level network is really a hack to have a network path to the top HEM.
+     A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
+     Note: the top level network is really a hack to have a network path to the top HEM.
+   * ~~:parentid~~ *(opt.)* = keyword | UID of the parent network
+   * **_:parent-id_** *(opt.)*= keyword | UID of the parent network
 * **:hpt-1234** = map | :htn-primitive-task object
    * **:type** = keyword | object type :htn-primitive-task 
    * **:uid** = keyword | object uid :hpt-1234 
@@ -50,20 +55,26 @@ Note: the top level network is really a hack to have a network path to the top H
    * **_:display-name_** = str | The task name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Edge UID's for this task (points to an HPT) <br/>
-This slot is used to point to the next task in a sequence.
+     This slot is used to point to the next task in a sequence.
    * ~~:plantid~~ = keyword | The plant instance identifier
    * **_:plant-id_** = keyword | The plant instance identifier
    * **:plant-part** = str | The plant instance part
    * ~~:interface~~ = str | The plant instance interface (e.g. RMQ)
    * **_:plant-interface_** = keyword | The plant instance interface (e.g. RMQ)
-   * **:name** = str | The task (e.g. method) name
+   * **:name** = str | The task (e.g. method) name (use **:display-name** if provided)
    * **:args** = [str] | actual arguments for this task
    * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
    * **_:args-mapping_** = [[str str]...] | vector of formal parameters to actual arguments
+   * ~~:parentid~~ *(opt.)* = keyword | UID of the parent network
+   * **_:parent-id_** *(opt.)*= keyword | UID of the parent network
 * **:hedge-1234** = map | :edge object
    * **:type** = keyword | object type :edge
    * **:uid** = keyword | object uid :edge-1234
    * **:end-node** = keyword | Terminal node UID
+   * **:edge-type** *(opt.)* = keyword | Either :choice or :parallel (default if unspecified)
+   * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
+   * ~~:label~~ *(opt.)* = str | Name of this edge (typically the order)
+   * **_:display-name_** *(opt.)* = str | Name of this edge (typically the order)
 * **:hem-1234** = map | :htn-expanded-method object
    * **:type** = keyword | object type :htn-expanded-method
    * **:uid** = keyword | object uid :hem-1234 
@@ -71,6 +82,8 @@ This slot is used to point to the next task in a sequence.
    * **_:display-name_** = str | The HEM name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Subordinate HEM UID's (points to HEMs) 
+   * ~~:parentid~~ *(opt.)* = keyword | UID of the parent HENPT
+   * **_:parent-id_** *(opt.)*= keyword | UID of the parent HENPT
 
 ## TPN Schema
 
