@@ -12,9 +12,14 @@ Key:
 Longer term redesign
 
 * Use conventional graph representation of "nodes" and "edges"?
+* **What is unconventional about our current graph representation?**
    * Eliminate :incidence-set?
+   * **Why would we willy nilly eliminate something that is serving a useful purpose?**
+   * **No.** This is included by design. In absence of incidence-set, all the code/modules that needs to work with graphs will be forced to implement their own version of finding incidence set for each node. This will be waste of time and resources !! 
 * Convert all sets to vectors?
    * *NOTE:* :edges recently changed to being a vector (from a set)
+   * **Why would we willy nilly change _all sets_ to vectors when the sets are serving useful purpose?**
+   * **No.** edges recently changed to being vector in HTN representation because we needed  ordering relation on them. However care must always be taken that the vector does not has duplicate elements. Changing rest of the edges to vectors will force us to write extra code to detect duplicate elements without any benefit.
 
 ## HTN Schema
 
