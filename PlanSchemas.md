@@ -3,14 +3,16 @@
 The representation of HTN's and TPN's are in the form of a "map of objects" (either in JSON or EDN).
 The purpose of this page is to document the current and proposed schema for each of these plan formats.
 
-Key:
+## Key:
 * Slots that will not change are in **bold**
 * Slots that will be removed are in ~~strikeout~~
 * Slots that will be added are in **_bold italic_**
 * Keys are required unless tagged with *(opt.)*
 
-Longer term redesign
+## Notes
+* argval is a symbol | boolean | string | number | safe-keyword
 
+## Longer term redesign
 * Use conventional graph representation of "nodes" and "edges"?
 * **What is unconventional about our current graph representation?**
 * Conventional graph representations have collections of [edges and nodes](http://aysy.lu/loom/loom.graph.html#var-Graph) (vs. edge references on nodes and node references on edges)
@@ -70,9 +72,9 @@ Entry point now: :network, Proposed entry point: :meta
    * ~~:interface~~ *(opt.)* = str | The plant instance interface (e.g. RMQ)
    * **_:plant-interface_** *(opt.)* = keyword | The plant instance interface (e.g. RMQ)
    * **:name** = str | The task (e.g. method) name (use **:display-name** if provided)
-   * **:args** = [str] | actual arguments for this task
-   * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
-   * **_:args-mapping_** = [[str str]...] | vector of formal parameters to actual arguments
+   * **:args** = [argval] | actual arguments for this activity
+   * ~~:argsmap~~ = {str argval} | map of formal parameters to actual arguments
+   * **_:args-mapping_** = [[str argval]...] | vector of formal parameters to actual arguments
    * ~~:parentid~~ *(opt.)* = keyword | UID of the parent network
    * **_:parent-id_** *(opt.)*= keyword | UID of the parent network
 * **:hedge-1234** = map | :edge object
@@ -92,6 +94,8 @@ Entry point now: :network, Proposed entry point: :meta
    * **:edges** = [keyword] | Subordinate HEM UID's (points to HEMs) 
    * ~~:parentid~~ *(opt.)* = keyword | UID of the parent HENPT
    * **_:parent-id_** *(opt.)*= keyword | UID of the parent HENPT
+   * **:args** = [argval] | actual arguments for this activity
+   * **_:args-mapping_** = [[str argval]...] | vector of formal parameters to actual arguments
 
 ## TPN Schema
 
@@ -150,8 +154,8 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:sequence-label** *(opt.)* = keyword | Label for between (on a sequence)
    * **:sequence-end** *(opt.)* = keyword | UID for the end node (in a sequence)
    * ~~:command~~ *(opt.)* = str | The activity (e.g. method) name (deprecated)
-   * **:name** *(opt.)* = str | The activity (e.g. method) name (use **:display-name** if provided)
-   * **_:display-name_** *(opt.)*= str | The activity name
+   * **:name** *(opt.)* = str | The activity (e.g. method) internal name (e.g., for plant interface invocations).  For display to the user, use **:display-name** if provided.
+   * **_:display-name_** *(opt.)*= str | The activity name to be displayed to the user.
    * **:cost** *(opt.)* = number | The activity cost
    * **:reward** *(opt.)* = number | The activity reward
    * **:controllable** *(opt.)* = boolean | true if the activity is controllable
@@ -164,9 +168,9 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:plant-part** *(opt.)* = str | The plant instance part
    * ~~:interface~~ *(opt.)* = str | The plant instance interface (e.g. RMQ)
    * **_:plant-interface_** *(opt.)* = keyword | The plant instance interface (e.g. RMQ)
-   * **:args** = [str] | actual arguments for this activity
-   * ~~:argsmap~~ = {str str} | map of formal parameters to actual arguments
-   * **_:args-mapping_** = [[str str]...] | vector of formal parameters to actual arguments
+   * **:args** = [argval] | actual arguments for this activity
+   * ~~:argsmap~~ = {str argval} | map of formal parameters to actual arguments
+   * **_:args-mapping_** = [[str argval]...] | vector of formal parameters to actual arguments
 * **:na-1234** = map | = :null-activity object
    * **~_:tpn-type_~** = keyword | object type :null-activity
    * **_:type_** = keyword | object type :null-activity
