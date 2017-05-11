@@ -206,7 +206,7 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:constraints** = #{keyword} | UIDs of constraints associated with this node
    * **:activities** = #{keyword} | UIDs of activities associated with this node
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this node
-   * **:end-node** *(opt.)* = keyword | UID of the end node
+   * **:end-node** *(opt.)* = keyword | UID of the end node **NOTE:** This should _only_ be present if this node is the beginning of a sequence and then the **:end-node** should point to the end of the sequence (per #105).
    * **:label** *(opt.)* = keyword | Label for between
    * **:cost<=** *(opt.)* = number | The node cost constraint
    * **:reward>=** *(opt.)* = number | The node reward constraint
