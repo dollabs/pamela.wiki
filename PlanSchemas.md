@@ -40,8 +40,7 @@ Entry point now: :network, Proposed entry point: :meta
 * **:net-1234** = map | :htn-network object
    * **:type** = keyword | object type :htn-network
    * **:uid** = keyword | object uid :net-1234
-   * ~~:label~~ = str | The network name
-   * **_:display-name_** = str | The network name
+   * **_:display-name_** *(opt.)* = str | The network name
    * **:rootnodes** = #{keyword} | Task UIDs that start the network (HPT or HENPT) <br/>
      A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
      Note: the top level network is really a hack to have a network path to the top HEM.
@@ -50,19 +49,18 @@ Entry point now: :network, Proposed entry point: :meta
 * **:henpt-1234** = map | :htn-expanded-nonprimitive-task object
    * **:type** = keyword | object type :htn-expanded-nonprimitive-task 
    * **:uid** = keyword | object uid :henpt-1234
-   * ~~:label~~ = str | The task name
-   * **_:display-name_** = str | The task name
+   * **_:display-name_** *(opt.)* = str | The task name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Edge UID's for this task (points to an HEM) <br/>
      A parallel network has multiple rootnodes, a sequence has one rootnode (which links to the next one..).
      Note: the top level network is really a hack to have a network path to the top HEM.
    * ~~:parentid~~ *(opt.)* = keyword | UID of the parent network
    * **_:parent-id_** *(opt.)*= keyword | UID of the parent network
+   * **:args** *(opt.)* = [argval] | actual arguments 
 * **:hpt-1234** = map | :htn-primitive-task object
    * **:type** = keyword | object type :htn-primitive-task 
    * **:uid** = keyword | object uid :hpt-1234 
-   * ~~:label~~ = str | The task name
-   * **_:display-name_** = str | The task name
+   * **_:display-name_** *(opt.)* = str | The task name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Edge UID's for this task (points to an HPT) <br/>
      This slot is used to point to the next task in a sequence.
@@ -72,7 +70,7 @@ Entry point now: :network, Proposed entry point: :meta
    * ~~:interface~~ *(opt.)* = str | The plant instance interface (e.g. RMQ)
    * **_:plant-interface_** *(opt.)* = keyword | The plant instance interface (e.g. RMQ)
    * **:name** = str | The task (e.g. method) name (use **:display-name** if provided)
-   * **:args** = [argval] | actual arguments for this activity
+   * **:args** *(opt.)* = [argval] | actual arguments for this activity
    * ~~:argsmap~~ = {str argval} | map of formal parameters to actual arguments
    * **_:args-mapping_** = [[str argval]...] | vector of formal parameters to actual arguments
    * ~~:parentid~~ *(opt.)* = keyword | UID of the parent network
@@ -83,18 +81,16 @@ Entry point now: :network, Proposed entry point: :meta
    * **:end-node** = keyword | Terminal node UID
    * **:edge-type** *(opt.)* = keyword | Either :choice or :parallel (default if unspecified)
    * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
-   * ~~:label~~ *(opt.)* = str | Name of this edge (typically the order)
    * **_:display-name_** *(opt.)* = str | Name of this edge (typically the order)
 * **:hem-1234** = map | :htn-expanded-method object
    * **:type** = keyword | object type :htn-expanded-method
    * **:uid** = keyword | object uid :hem-1234 
-   * ~~:label~~ = str | The HEM name
-   * **_:display-name_** = str | The HEM name
+   * **_:display-name_** *(opt.)* = str | The HEM name
    * **:incidence-set** = #{keyword} | Set of UIDs for edges which point to this object
    * **:edges** = [keyword] | Subordinate HEM UID's (points to HEMs) 
    * ~~:parentid~~ *(opt.)* = keyword | UID of the parent HENPT
    * **_:parent-id_** *(opt.)*= keyword | UID of the parent HENPT
-   * **:args** = [argval] | actual arguments for this activity
+   * **:args** *(opt.)* = [argval] | actual arguments for this activity
    * **_:args-mapping_** = [[str argval]...] | vector of formal parameters to actual arguments
 
 ## TPN Schema
@@ -191,6 +187,7 @@ Entry point now: :network-id, Proposed entry point: :meta
    * **:constraints** = #{keyword} | UIDs of constraints associated with this null-activity
    * **:end-node** = keyword | UID of the end node
    * **:label** *(opt.)* = keyword | Label for between
+   * **_:display-name_** *(opt.)* = str | The delay activity name
    * **:cost** *(opt.)* = number | The activity cost
    * **:reward** *(opt.)* = number | The activity reward
    * **:order** *(opt.)* = int | Order of this edge from parent (starting at 0)
